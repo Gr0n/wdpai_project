@@ -1,11 +1,9 @@
 <main>
     <article>
-        <h1><?= htmlspecialchars($song['title'], ENT_QUOTES, 'UTF-8') ?></h1>
+        <h1><?= htmlspecialchars($song->getTitle(), ENT_QUOTES, 'UTF-8') ?></h1>
         <dl>
-            <dt>Autor</dt>
-            <dd><?= htmlspecialchars($song['artist'], ENT_QUOTES, 'UTF-8') ?></dd>
-            <dt>Kategoria</dt>
-            <dd><?= htmlspecialchars($song['category'], ENT_QUOTES, 'UTF-8') ?></dd>
+            <dt>Kompozytor</dt>
+            <dd><?= htmlspecialchars($song->getComposer() ?? 'Nieznany', ENT_QUOTES, 'UTF-8') ?></dd>
         </dl>
         <section aria-labelledby="player-heading">
             <h2 id="player-heading">Odtwarzacz</h2>
@@ -14,7 +12,7 @@
                 width="960"
                 height="320"
                 role="img"
-                aria-label="Wizualizacja opadających nut dla utworu <?= htmlspecialchars($song['title'], ENT_QUOTES, 'UTF-8') ?>"
+                aria-label="Wizualizacja opadających nut dla utworu <?= htmlspecialchars($song->getTitle(), ENT_QUOTES, 'UTF-8') ?>"
             >
                 Wizualizacja nut wymaga obsługi elementu canvas.
             </canvas>
@@ -31,7 +29,7 @@
         </section>
         <section aria-labelledby="description-heading">
             <h2 id="description-heading">Opis utworu</h2>
-            <p><?= htmlspecialchars($song['title'], ENT_QUOTES, 'UTF-8') ?> — utwór z kategorii <?= htmlspecialchars($song['category'], ENT_QUOTES, 'UTF-8') ?>.</p>
+            <p><?= htmlspecialchars($song->getDescription() ?? 'Brak opisu utworu.', ENT_QUOTES, 'UTF-8') ?></p>
         </section>
         <section aria-labelledby="comments-heading">
             <h2 id="comments-heading">Komentarze</h2>

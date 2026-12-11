@@ -39,4 +39,18 @@ abstract class AppController
         require $layoutHeader;
         require $layoutFooter;
     }
+
+    protected function renderServerError(\RuntimeException $exception): void
+    {
+        error_log($exception->getMessage());
+        $previous = $exception->getPrevious();
+        if ($previous !== null) {
+            error_log($previous->getMessage());
+        }
+
+        http_response_code(500);
+        $this->render('500', [
+            'pageTitle' => 'Błąd serwera',
+        ]);
+    }
 }

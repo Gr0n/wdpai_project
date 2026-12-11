@@ -23,4 +23,17 @@ final class DefaultController extends AppController
             'pageTitle' => 'Nie znaleziono strony',
         ]);
     }
+
+    public function badRequest(): void
+    {
+        http_response_code(400);
+        $this->render('bad-request', [
+            'pageTitle' => 'Nieprawidłowy identyfikator utworu',
+        ]);
+    }
+
+    public function serverError(\RuntimeException $exception): void
+    {
+        $this->renderServerError($exception);
+    }
 }
